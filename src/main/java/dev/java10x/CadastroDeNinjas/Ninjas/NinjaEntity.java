@@ -1,6 +1,9 @@
-package dev.java10x.CadastroDeNinjas;
+package dev.java10x.CadastroDeNinjas.Ninjas;
 
+import dev.java10x.CadastroDeNinjas.Missoes.MissoesModel;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 @Table(name = "tb_cadastro")
@@ -13,6 +16,10 @@ public class NinjaEntity {
     private String email;
     private int idade;
 
+    // @ManyToOne vários ninjas para uma única missão.
+    @ManyToOne
+    @JoinColumn(name = "missoes_id")
+    private MissoesModel missao;
     public NinjaEntity() {
     }
 
@@ -20,6 +27,14 @@ public class NinjaEntity {
         this.nome = nome;
         this.email = email;
         this.idade = idade;
+    }
+
+    public NinjaEntity(Long id, String nome, String email, int idade, MissoesModel missao) {
+        this.id = id;
+        this.nome = nome;
+        this.email = email;
+        this.idade = idade;
+        this.missao = missao;
     }
 
     public String getNome() {
