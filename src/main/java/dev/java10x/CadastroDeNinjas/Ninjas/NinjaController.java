@@ -1,8 +1,6 @@
 package dev.java10x.CadastroDeNinjas.Ninjas;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping
@@ -11,4 +9,35 @@ public class NinjaController {
     public String boasvindas(){
         return "Essa é minha primeira mensagem";
     }
+
+    //Adicionar Ninja
+    @PostMapping("/criar")
+    public String criarNovoNinja () {
+        return "Ninja criado";
+    }
+
+    //Listar todos os ninjas
+    @GetMapping ("/mostrartodos")
+    public String mostrarTodosOsNinjas () {
+        return "Ninjas: ";
+    }
+
+    //Mostrar ninja por ID
+    @GetMapping ("/mostrarID")
+    public String mostrarPorId () {
+        return "Ninjas por ID: ";
+    }
+
+    //Alterar ninja por ID
+    @PutMapping ("/alterar")
+    public String alterarID (){
+        return "Modificações salvas";
+    }
+
+    //Deletar ninja por ID
+    @DeleteMapping ("/deletarID")
+    public String deletarID (){
+        return "Ninja removido!";
+    }
+
 }
