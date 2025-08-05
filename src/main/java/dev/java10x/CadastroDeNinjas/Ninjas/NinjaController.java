@@ -3,7 +3,7 @@ package dev.java10x.CadastroDeNinjas.Ninjas;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping
+@RequestMapping("/ninjas")
 public class NinjaController {
     @GetMapping("/boasvindas")
     public String boasvindas(){
@@ -17,13 +17,13 @@ public class NinjaController {
     }
 
     //Listar todos os ninjas
-    @GetMapping ("/mostrartodos")
+    @GetMapping ("/listar")
     public String mostrarTodosOsNinjas () {
         return "Ninjas: ";
     }
 
     //Mostrar ninja por ID
-    @GetMapping ("/mostrarID")
+    @GetMapping ("/listarID")
     public String mostrarPorId () {
         return "Ninjas por ID: ";
     }

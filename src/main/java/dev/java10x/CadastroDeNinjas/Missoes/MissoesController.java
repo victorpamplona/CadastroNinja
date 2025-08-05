@@ -3,7 +3,7 @@ package dev.java10x.CadastroDeNinjas.Missoes;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("missoes")
+@RequestMapping("/missoes")
 public class MissoesController {
     // POST -- Usuário manda uma requisição para criar uma missão
     @PostMapping("/criar")
