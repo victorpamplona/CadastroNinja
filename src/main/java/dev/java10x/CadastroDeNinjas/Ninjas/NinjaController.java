@@ -21,8 +21,8 @@ public class NinjaController {
 
     //Adicionar Ninja
     @PostMapping("/criar")
-    public String criarNovoNinja () {
-        return "Ninja criado";
+    public NinjaModel criarNinja (@RequestBody NinjaModel ninja) {
+        return ninjaService.criarNinja(ninja);
     }
 
     //Listar todos os ninjas
