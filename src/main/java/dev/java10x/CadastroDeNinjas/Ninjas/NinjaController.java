@@ -44,9 +44,9 @@ public class NinjaController {
     }
 
     //Deletar ninja por ID
-    @DeleteMapping ("/deletarID")
-    public String deletarID (){
-        return "Ninja removido!";
+    @DeleteMapping ("/deletar/{id}")
+    public void deletarID (@PathVariable Long id){
+        ninjaService.deletarId(id);
     }
 
 }
