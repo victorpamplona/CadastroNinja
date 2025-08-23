@@ -38,9 +38,9 @@ public class NinjaController {
     }
 
     //Alterar ninja por ID
-    @PutMapping ("/alterar")
-    public String alterarID (){
-        return "Modificações salvas";
+    @PutMapping ("/alterar/{id}")
+    public NinjaModel alterarID (@PathVariable Long id,@RequestBody NinjaModel ninjaAtualizado){
+        return ninjaService.alterarID(id, ninjaAtualizado);
     }
 
     //Deletar ninja por ID
